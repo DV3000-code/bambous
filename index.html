@@ -409,7 +409,7 @@ function perso(p){
   const g=new T.Group(), c=new T.Group(); g.add(c);
   const M=(geo,x,y,z)=>{const m=objet(forme(geo));m.receiveShadow=false;m.position.set(x,y,z);c.add(m);return m;};
   const o={g,c,corps:M(p.corps,0,.78,0),tete:M(p.tete,0,1.28,-.04),bg:M(p.bras,-.36,.98,0),bd:M(p.bras,.36,.98,0),jg:M(p.jambe,-.18,.46,0),jd:M(p.jambe,.18,.46,0)};
-  if(p.queue) o.q=M(p.queue,0,.62,.3);
+  if(p.queue) o.q=M(p.queue,0,p.qy||.62,p.qy?.42:.3);
   if(p.aile){o.ag=M(p.aile,-.2,1.02,.28);o.ad=M(p.aile,.2,1.02,.28);o.ad.scale.x=-1;}
   g.visible=false; scene.add(g); return o;
 }
@@ -450,7 +450,20 @@ const PERSOS=[
   {nom:'Robot',pv:'bouclier',txt:'Démarre avec un bouclier',cle:'robot',prix:700,o:perso({
     corps:[[G.b(.72,.72,.56),'#e9edf2',[0,0,0]],[G.b(.76,.14,.6),'#ff7a2f',[0,-.22,0]],[G.b(.42,.3,.05),'#27303f',[0,.1,-.29]],[G.c(.07,.07,.05,10),'#4be3c1',[-.1,.1,-.32],[Math.PI/2,0,0]],[G.c(.07,.07,.05,10),'#ffd23f',[.1,.1,-.32],[Math.PI/2,0,0]],[G.b(.46,.5,.2),'#8b97a8',[0,.02,.36]],[G.c(.09,.12,.16,8),'#ff7a2f',[-.13,-.28,.38]],[G.c(.09,.12,.16,8),'#ff7a2f',[.13,-.28,.38]],[G.c(.12,.12,.2,8),'#8b97a8',[0,.42,0]]],
     tete:[[G.b(.84,.62,.64),'#e9edf2',[0,.16,0]],[G.b(.68,.4,.06),'#27303f',[0,.16,-.32]],...[-1,1].flatMap(k=>[[G.c(.09,.09,.05,12),'#4be3c1',[k*.17,.19,-.35],[Math.PI/2,0,0]],[G.c(.14,.14,.12,10),'#ff7a2f',[k*.47,.16,0],[0,0,Math.PI/2]]]),[G.b(.2,.035,.04),'#4be3c1',[0,.04,-.355]],[G.c(.025,.025,.26,6),'#8b97a8',[0,.58,0]],[G.s(.08,10),'#ff7a2f',[0,.74,0]]],
-    bras:[[G.s(.13,9),'#ff7a2f',[0,0,0]],[G.c(.07,.07,.34,8),'#8b97a8',[0,-.2,0]],[G.b(.2,.2,.22),'#e9edf2',[0,-.42,0]]], jambe:[[G.c(.09,.09,.3,8),'#8b97a8',[0,-.14,0]],[G.b(.26,.17,.4),'#ff7a2f',[0,-.37,-.05]]]})}
+    bras:[[G.s(.13,9),'#ff7a2f',[0,0,0]],[G.c(.07,.07,.34,8),'#8b97a8',[0,-.2,0]],[G.b(.2,.2,.22),'#e9edf2',[0,-.42,0]]], jambe:[[G.c(.09,.09,.3,8),'#8b97a8',[0,-.14,0]],[G.b(.26,.17,.4),'#ff7a2f',[0,-.37,-.05]]]})},
+  {nom:'Agathe',pv:'pirouette',txt:'Refait un saut en l’air, en pirouette',prix:0,o:perso({
+    corps:[...[[.33,-.24],[.36,-.07],[.35,.1],[.29,.24]].map(([q,h])=>[G.s(q,16),'#d9809f',[0,h,0],[0,0,0],[1,.42,.86]]),[G.c(.3,.31,.44,14),'#c56c8d',[0,0,0],[0,0,0],[1,1,.86]],[G.b(.035,.42,.03),'#22356f',[0,-.06,-.31]],
+      [G.s(.25,14),'#22356f',[0,.2,.27],[.5,0,0],[1.15,.6,.75]],[G.t(.24,.05),'#e79ab4',[0,.25,.28],[1.15,0,0],[1.1,.8,1]],
+      [G.t(.23,.09),'#f7c3d3',[0,.27,-.02],[Math.PI/2,0,0]],...[...Array(9)].map((_,i)=>{const a=-Math.PI/2+(i-4)*.5;return [G.s(.055,7),['#2f8fd0','#e0336f','#fff'][i%3],[Math.cos(a)*.31,.25+(i%2)*.05,Math.sin(a)*.31-.02]];}),
+      [G.s(.085,9),'#e0336f',[.05,.2,-.34]],[G.o(.08,.24,7),'#f7c3d3',[.1,.06,-.36],[.15,0,.25]],[G.o(.06,.18,7),'#2f8fd0',[-.02,.07,-.37],[.15,0,-.2]]],
+    tete:[[G.s(.4,20),'#f3c6a2',[0,.08,0],[0,0,0],[1,.97,.95]],[G.s(.43,20),'#9a6f49',[0,.17,.085],[0,0,0],[1.01,.98,.95]],
+      ...[...Array(11)].map((_,i)=>{const a=(i+.5)/11*Math.PI;return [G.s(.1,9),i%2?'#b98a5c':'#a87a50',[Math.cos(a)*.4,.2+Math.sin(a)*.38,-.1+.1*Math.abs(Math.cos(a))],[0,0,a+(i%2?.5:-.5)],[.8,1.25,.8]];}),
+      [G.s(.045,7),'#26222e',[-.13,.63,-.1]],[G.s(.045,7),'#26222e',[.13,.63,-.1]],
+      ...[-1,1].flatMap(k=>[[G.s(.085,9),'#eeb48f',[k*.4,.04,.0],[0,0,0],[.55,1,.8]],[G.o(.045,.13,6),'#e8eef5',[k*.42,-.12,0]],[G.o(.035,.34,6),'#c79b69',[k*.355,.02,-.17],[Math.PI+.1,0,k*.12]],[G.b(.13,.025,.03),'#7a5233',[k*.16,.225,-.365],[0,0,-k*.05]],[G.s(.07,8),'#f59f95',[k*.25,-.05,-.285],[0,0,0],[1,.7,.5]]]),
+      [G.s(.036,8),'#eeb48f',[0,.045,-.39]],[new T.TorusGeometry(.075,.016,6,10,Math.PI),'#b8485a',[0,-.055,-.378],[0,0,Math.PI]],...yeux('#4a2c1a',.12,.155,-.345)],
+    bras:[[G.s(.135,10),'#d9809f',[0,-.03,0]],[G.s(.125,10),'#d9809f',[0,-.16,0]],[G.s(.115,10),'#d9809f',[0,-.28,0]],[G.s(.085,9),'#f3c6a2',[0,-.4,-.02]]],
+    jambe:[[G.c(.12,.1,.34,9),'#3f63a3',[0,-.15,0]],[G.s(.135,10),'#fff',[0,-.37,-.05],[0,0,0],[.9,.6,1.45]],[G.b(.21,.05,.36),'#e0336f',[0,-.435,-.05]]],
+    qy:1.36, queue:[[G.t(.08,.035),'#2f8fd0',[0,.02,.06]],...[[-.09,-.1,.14,.3],[.09,-.1,.14,-.3],[0,-.13,.2,0],[-.05,-.22,.13,.5],[.06,-.23,.14,-.5]].map(([a,b,c,d],i)=>[G.s(.11,9),i%2?'#c79b69':'#ad8055',[a,b,c],[-.4,0,d],[.75,1.7,.75]])]})}
 ];
 const pouvoir=k=>PERSOS[sav.perso].pv===k;
 const duree=k=>DUREES[k]+(k==='vol'&&pouvoir('vol')?4:0);
@@ -503,7 +516,7 @@ function message(t,d=1.6){$('msg').textContent=t;$('msg').classList.add('on');tM
 function commence(){
   vide(); sonPret(); suite(); sav.mis.forEach(m=>{if(TYPES[m.t].une&&!faite(m))m.f=0;});
   Object.assign(sav,{parties:sav.parties+1}); garde();
-  etat='court';dist=0;vit=niv().v;temps=0;points=0;recolte=0;combo=0;ligne=avant=0;x=y=vy=0;sol0=true;glisse=tampon=inv=trebuche=vol=0;releve=false;act=pouvoir('bouclier')?{bouclier:DUREES.bouclier}:{};mange=0;indices=[];
+  etat='court';dist=0;vit=niv().v;temps=0;points=0;recolte=0;combo=0;ligne=avant=0;x=y=vy=0;sol0=true;glisse=tampon=inv=trebuche=vol=pirouette=0;resaut=true;releve=false;act=pouvoir('bouclier')?{bouclier:DUREES.bouclier}:{};mange=0;indices=[];
   cur=42;prochainBonus=130;
   tuto=sav.parties<=2&&!sav.niveau?[[['h','h','h'],'Saute !'],[['b','b','b'],'Glisse dessous !'],[['m','.','m'],'Reste au milieu !'],[['.','m','m'],'Change de voie !'],[['m','r','m'],'Monte sur le wagon !']]:[];
   $('menu').hidden=$('fin').hidden=$('stop').hidden=$('missions').hidden=true;$('hud').hidden=false;$('msg').classList.remove('on');document.activeElement&&document.activeElement.blur();
@@ -570,12 +583,12 @@ function heurte(o,cote){
   if(trebuche>0) return perdu();
   trebuche=pouvoir('ruse')?2:4;x=o.v*VOIE+Math.sign(px-o.v*VOIE)*1.21;ligne=avant;note(150,.2,'square',.15,80);$('choc').style.opacity=.5;setTimeout(()=>$('choc').style.opacity=0,300);message('Attention, tu trébuches !',1.2);
 }
-let px=0;
+let px=0, pirouette=0, resaut=true;
 function avance(dt){
   temps+=dt;vit=Math.min(niv().max,niv().v+temps*niv().acc);
   const v=vol>0?vit*1.35:vit; dist+=v*dt; {const g=v*dt*(act.double?2:1)*multi()*niv().score*(pouvoir('score')?SCORE_LION:1);points+=g;progres('points1',g);}progres('dist1',v*dt);if(sav.decor)progres(['','neige','volcan'][sav.decor],v*dt);if(sol0&&y>H_WAGON-.05)progres('toits',v*dt);
   for(const k in act) if((act[k]-=dt)<=0) delete act[k];
-  inv=Math.max(0,inv-dt);trebuche=Math.max(0,trebuche-dt);tampon=Math.max(0,tampon-dt);glisse=Math.max(0,glisse-dt);tCombo-=dt;
+  inv=Math.max(0,inv-dt);trebuche=Math.max(0,trebuche-dt);tampon=Math.max(0,tampon-dt);pirouette=Math.max(0,pirouette-dt);glisse=Math.max(0,glisse-dt);tCombo-=dt;
   while(cur<dist+190) rangee();
   px=x; const but=ligne*VOIE, dx=but-x, pasx=17*dt*(1+(vit-VITESSE)/30); x+=clamp(dx,-pasx,pasx);
   // hauteur du sol sous le personnage
@@ -585,6 +598,8 @@ function avance(dt){
   else {
     if(sol0&&y>s+.35) sol0=false;
     if(sol0){y=s;if(tampon>0){vy=act.saut?SUPER_SAUT:pouvoir('saut')?SAUT_LAPIN:SAUT;sol0=false;tampon=0;glisse=0;note(330,.18,'sine',.16,660);eclat(x,y+.1,.2,5,'#f3dcae',2);}}
+    else if(tampon>0&&resaut&&pouvoir('pirouette')){vy=SAUT*.85;tampon=0;resaut=false;pirouette=.45;note(520,.2,'sine',.16,1040);eclat(x,y+.6,.2,10,'#ff9ec4',4);}
+    if(sol0)resaut=true;
     if(!sol0){vy-=GRAVITE*dt;y+=vy*dt;if(y<=s&&vy<=0){y=s;if(vy<-8)eclat(x,y+.1,.2,5,'#f3dcae',2);vy=0;sol0=true;}}
   }
   // collisions
@@ -639,6 +654,7 @@ function dessine(dt){
     if(run&&!sol0&&!vol){H.bg.rotation.set(-2.4,0,-.5);H.bd.rotation.set(-2.4,0,.5);H.jg.rotation.x=.7;H.jd.rotation.x=-.8;}
     if(vol){H.bg.rotation.set(0,0,-2.7);H.bd.rotation.set(0,0,2.7);H.jg.rotation.x=.5+Math.sin(horl*4)*.2;H.jd.rotation.x=.4-Math.sin(horl*4)*.2;c.rotation.x=-.2;}
     if(run&&glisse){c.rotation.x=1.25;c.position.set(0,.28,-.5);H.jg.rotation.x=-.2;H.jd.rotation.x=.15;H.bg.rotation.x=-2;H.bd.rotation.x=-2;} else c.position.z=0;
+    if(run&&pirouette>0&&!sol0&&!glisse&&!vol){const r=(1-pirouette/.45)*Math.PI*2;c.rotation.x=-r;c.position.y=.9-.9*Math.cos(r);c.position.z=.9*Math.sin(r);H.jg.rotation.x=H.jd.rotation.x=1.3;}
     if(etat==='mort'||etat==='fini'){const k=Math.min(1,tMort*2.6);c.rotation.x=k*1.45;c.position.y=k*.3;H.bg.rotation.z=-1.4;H.bd.rotation.z=1.4;}
   }
   if(H.q)H.q.rotation.set(Math.sin(f)*.12,Math.sin(horl*6)*.35,0);
