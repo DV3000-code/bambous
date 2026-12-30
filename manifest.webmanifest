@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "La ruée des bambous",
+  "short_name": "Bambous",
+  "description": "Jeu de course sans fin : saute, glisse et ramasse les pousses de bambou.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "background_color": "#38bfc9",
+  "theme_color": "#38bfc9",
+  "categories": ["games"],
+  "icons": [
+    {"src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icone-pleine-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
